@@ -320,6 +320,8 @@ return {
 				ya.emit("cd", { bookmarks[selected].path })
 			else
 				ya.emit("reveal", { bookmarks[selected].path })
+				ya.emit("escape", { filter = true })
+				ya.emit("reveal", { bookmarks[selected].path })
 			end
 		elseif action == "delete" then
 			delete_bookmark(selected)
@@ -330,7 +332,7 @@ return {
 
 		local last_directory = type(args.last_directory) == "table" and args.last_directory or {}
 		if last_directory.enable ~= false then
-			state.last_key = type(last_directory.key) == "string" and last_directory.key or "'"
+			state.last_key = type(last_directory.key) == "string" and last_directory.key or "`"
 			state.last_persist = last_directory.persist
 			if last_directory.mode == "mark" then
 				state.last_mode = "mark"
@@ -347,8 +349,8 @@ return {
 			end
 		end
 
-		if args.persist == "all" or args.persist == "vim" then
-			state.persist = args.persist
+		if args.persist ~= "none" then
+			state.persist = args.persist == "vim" and "vim" or "all"
 			_load_state()
 		end
 
@@ -370,6 +372,8 @@ return {
 
 		if type(args.show_keys) == "boolean" then
 			state.show_keys = args.show_keys
+		else
+			state.show_keys = true
 		end
 
 		state.notify = {

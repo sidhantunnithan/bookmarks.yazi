@@ -15,7 +15,7 @@ https://github.com/dedukun/bookmarks.yazi/assets/25795432/9a9fe345-dd06-442e-99f
 
 - Create/delete bookmarks
 - Custom Notifications
-- `''` to go back to the previous folder
+- ``` `` ``` to go back to the previous folder
 - Bookmarks persistence
 
 ## Installation
@@ -42,7 +42,7 @@ run = "plugin bookmarks save"
 desc = "Save current position as a bookmark"
 
 [[mgr.prepend_keymap]]
-on = [ "'" ]
+on = [ "`" ]
 run = "plugin bookmarks jump"
 desc = "Jump to a bookmark"
 
@@ -65,12 +65,12 @@ The following are the default configurations:
 ```lua
 -- ~/.config/yazi/init.lua
 require("bookmarks"):setup({
-	last_directory = { enable = true, persist = false, mode = "dir", key = "'" },
-	persist = "none",
+	last_directory = { enable = true, persist = false, mode = "dir", key = "`" },
+	persist = "all",
 	desc_format = "full",
 	file_pick_mode = "hover",
 	custom_desc_input = false,
-	show_keys = false,
+	show_keys = true,
 	notify = {
 		enable = false,
 		timeout = 1,
@@ -85,11 +85,11 @@ require("bookmarks"):setup({
 
 ### `last_directory`
 
-Enabled by default, a bookmark is automatically created in `'` which allows the user to jump back to
+Enabled by default, a bookmark is automatically created in `` ` `` which allows the user to jump back to
 the last directory. Set `enable = false` to turn it off.
 
-The key can be changed with `key`, e.g. `` key = "`" `` to go back with `` ` ` `` if your jump keymap is
-bound to `` ` ``.
+The key can be changed with `key`, e.g. `key = "'"` to go back with `''` if your jump keymap is
+bound to `'`.
 
 There's also the option to enable persistence to this automatic bookmark.
 
@@ -110,8 +110,8 @@ There are three possible values for this option:
 
 | Value  | Description                                                                                                          |
 | ------ | -------------------------------------------------------------------------------------------------------------------- |
-| `none` | The default value, i.e., no persistance                                                                              |
-| `all`  | All the bookmarks are saved in persistent memory                                                                     |
+| `none` | No persistance                                                                                                       |
+| `all`  | The default value, i.e., all the bookmarks are saved in persistent memory                                            |
 | `vim`  | This mode emulates the vim global marks, i.e., only the bookmarks in upper case (A-Z) are saved to persistent memory |
 
 ### `desc_format`
@@ -160,4 +160,4 @@ If a key already has a saved bookmark, its description will be shown.
 
 This helps prevent accidental overwriting of existing bookmarks.
 
-By default no information is shown.
+Enabled by default. Set `show_keys = false` to hide the list.
